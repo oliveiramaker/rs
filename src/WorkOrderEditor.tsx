@@ -45,6 +45,8 @@ export default function WorkOrderEditor({ orderId, clients, userId, onClose, onS
   async function save(e?: FormEvent, printAfter = false) {
     e?.preventDefault()
     if (!supabase) return
+    const printWindow = printAfter ? window.open('', '_blank') : null
+    if (printAfter && !printWindow) { setError('Permita pop-ups para gerar o PDF da ordem de serviço.'); return }
     setBusy(true); setError('')
     try {
       const payload = {
@@ -90,9 +92,7 @@ export default function WorkOrderEditor({ orderId, clients, userId, onClose, onS
         <div class="signatures"><div class="sign">Assinatura do cliente / responsável<br>Nome: __________________________________</div><div class="sign">Assinatura do técnico responsável<br>Nome: __________________________________</div></div>
         <div class="footer">RS Eletrotécnica · (11) 93949-9304 · rseletrotecnica13@gmail.com</div>
         <script>window.onload=()=>setTimeout(()=>window.print(),300)</script></body></html>`
-        const printWindow = window.open('', '_blank')
-        if (!printWindow) throw new Error('Permita pop-ups para gerar o PDF da ordem de serviço.')
-        printWindow.document.open(); printWindow.document.write(html); printWindow.document.close()
+        printWindow!.document.open(); printWindow!.document.write(html); printWindow!.document.close()
       }
       for (const item of files) {
         const ext = item.file.name.split('.').pop()?.toLowerCase() || 'jpg'
