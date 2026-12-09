@@ -33,6 +33,9 @@ create policy profiles_admin_update on public.profiles for update to authenticat
 drop policy if exists profiles_admin_delete on public.profiles;
 create policy profiles_admin_delete on public.profiles for delete to authenticated using((select private.is_admin()));
 do $$ declare t text; begin foreach t in array array['clients','equipment','work_orders','work_order_materials'] loop execute format('drop policy if exists %I on public.%I',t||'_staff_all',t); execute format('create policy %I on public.%I for all to authenticated using((select private.is_staff())) with check((select private.is_staff()))',t||'_staff_all',t); end loop; end $$;
+revoke all on public.profiles,public.clients,public.equipment,public.work_orders,public.work_order_materials from anon;
+revoke truncate,references,trigger on public.profiles,public.clients,public.equipment,public.work_orders,public.work_order_materials from authenticated;
+grant usage on schema public to authenticated;
 grant select,insert,update,delete on public.profiles,public.clients,public.equipment,public.work_orders,public.work_order_materials to authenticated;
 grant usage,select on all sequences in schema public to authenticated;
 create or replace function public.set_updated_at() returns trigger language plpgsql set search_path='' as $$ begin new.updated_at=now(); return new; end; $$;
