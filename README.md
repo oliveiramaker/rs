@@ -35,7 +35,9 @@ npm run preview
 ## Integração Supabase (ainda não conectada)
 1. Crie um projeto Supabase exclusivo para a RS Eletrotécnica.
 2. Copie `.env.example` para `.env`.
-3. Preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`.
+3. Preencha:
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_ANON_KEY` (publishable/anon key pública do projeto)
 4. No SQL Editor do projeto, revise e execute `supabase/schema.sql`.
 5. Em Authentication > Users, crie o usuário administrador.
 6. Insira o perfil correspondente na tabela `profiles` usando o UUID do usuário e role `admin`.
