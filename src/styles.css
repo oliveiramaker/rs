@@ -114,3 +114,39 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .client-actions-inline button{min-height:42px}
  .table-wrap table{min-width:760px}
 }
+
+
+/* Correção: ações ficam no fluxo normal, após o último campo da OS */
+.os-editor-footer{
+  position:static!important;
+  inset:auto!important;
+  z-index:auto!important;
+  width:100%;
+  margin:18px 0 0!important;
+  padding:16px!important;
+  border-radius:10px!important;
+  background:#0c2238;
+  box-shadow:none!important;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  align-items:center;
+}
+.os-editor-footer button{position:static!important;flex:0 0 auto}
+@media(max-width:650px){
+  .os-editor{overflow-y:auto;padding-bottom:22px!important}
+  .os-editor form{display:flex;flex-direction:column}
+  .os-editor-footer{
+    position:static!important;
+    bottom:auto!important;
+    margin:18px 0 0!important;
+    padding:14px!important;
+    display:flex;
+    flex-direction:column-reverse;
+    align-items:stretch;
+    gap:10px;
+    width:100%;
+    border-radius:10px!important;
+  }
+  .os-editor-footer button{width:100%;min-height:50px;flex:0 0 auto}
+}
