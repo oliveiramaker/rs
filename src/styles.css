@@ -101,3 +101,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .os-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .os-editor-footer{margin:18px -14px -14px}
 }
+
+
+/* Ações destrutivas do CRUD */
+.client-actions-inline{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.delete-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #e7b8b5;background:#fff7f6;color:#a52f2a;border-radius:8px;padding:9px 12px;font:700 12px 'DM Sans',sans-serif;white-space:nowrap}
+.delete-btn:hover{background:#ffe9e7;border-color:#d98c87}
+.delete-btn:focus-visible{outline:3px solid #e4a12a;outline-offset:2px}
+.table-wrap td .delete-btn{padding:7px 9px;font-size:11px}
+@media(max-width:650px){
+ .client-actions-inline{width:100%;display:grid;grid-template-columns:1fr 1fr}
+ .client-actions-inline button{min-height:42px}
+ .table-wrap table{min-width:760px}
+}
