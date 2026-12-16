@@ -150,3 +150,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   }
   .os-editor-footer button{width:100%;min-height:50px;flex:0 0 auto}
 }
+
+
+/* Identidade visual RS Eletrotécnica */
+.brand{gap:0}.brand-logo{display:block;width:112px;height:auto;max-height:58px;object-fit:contain}.sidebar .brand-logo{width:108px}.login-card .brand-logo{width:125px}footer .brand-logo{width:112px}.about-mark{border:0!important;background:transparent!important;width:min(100%,260px)!important;height:auto!important;aspect-ratio:217/104!important;border-radius:0!important}.about-mark:before,.about-mark:after{display:none!important}.about-mark img{display:block;width:100%;height:auto;object-fit:contain}
